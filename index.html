@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Standing Room Orders</title>
+<meta name="apple-mobile-web-app-title" content="Orders">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; }
+  body { font-family: -apple-system, system-ui, sans-serif; color: #222; }
+  #portal { display: none; position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  #setup { display: flex; min-height: 100%; align-items: center; justify-content: center; text-align: center; }
+  main { max-width: 340px; padding: 24px; }
+  img { width: 96px; height: 96px; }
+  h1 { font-size: 22px; margin: 16px 0 8px; color: #8B1A1E; }
+  ol { text-align: left; line-height: 1.6; padding-left: 22px; }
+  button { margin-top: 16px; padding: 12px 22px; border: 0; border-radius: 10px;
+           background: #8B1A1E; color: #fff; font-size: 16px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="setup">
+  <main>
+    <img src="apple-touch-icon.png" alt="Standing Room logo">
+    <h1>Standing Room Orders</h1>
+    <p>Put this on your iPhone Home Screen:</p>
+    <ol>
+      <li>Tap the <b>Share</b> button in Safari (square with an arrow).</li>
+      <li>Tap <b>Add to Home Screen</b>.</li>
+      <li>Tap <b>Add</b>.</li>
+    </ol>
+    <button onclick="showPortal()">Open order portal</button>
+  </main>
+</div>
+<iframe id="portal" title="Standing Room Order Portal" allow="clipboard-write"></iframe>
+<script>
+  var PORTAL = "https://script.google.com/macros/s/AKfycbzxDDTvnE7RC3NQNCMdp2dg-FQGmKNFmdRC35gN4fAQZRROteatesg7Z8b_bBJZxN_v/exec";
+
+  function showPortal() {
+    var f = document.getElementById("portal");
+    if (!f.src) f.src = PORTAL;
+    document.getElementById("setup").style.display = "none";
+    f.style.display = "block";
+  }
+
+  // Opened from the Home Screen icon (saved with ?go) -> show the portal straight away.
+  if (location.search.indexOf("go") !== -1 || window.navigator.standalone) {
+    showPortal();
+  } else {
+    // Save the Home Screen icon with ?go so tapping it opens the portal directly.
+    try { history.replaceState(null, "", location.pathname + "?go"); } catch (e) {}
+  }
+</script>
+</body>
+</html>
